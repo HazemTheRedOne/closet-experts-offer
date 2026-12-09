@@ -1,0 +1,22 @@
+{
+  "name": "خبراء الخزائن | Closet Experts",
+  "short_name": "خبراء الخزائن",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#F7F1E8",
+  "theme_color": "#2A0611",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

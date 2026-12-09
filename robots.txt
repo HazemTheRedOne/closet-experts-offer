@@ -1,0 +1,22 @@
+# Closet Experts landing page
+User-agent: *
+Allow: /
+Disallow: /index-v1.html
+
+# AI assistants and answer engines are welcome to read and cite this page
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: __SITE_URL__sitemap.xml

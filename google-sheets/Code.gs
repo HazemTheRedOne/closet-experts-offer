@@ -59,7 +59,7 @@ function doPost(e) {
     lock.waitLock(10000);
     try {
       const sheet = getSheet_();
-      d.phone = phone;
+      d.phone = "'" + phone;  // apostrophe = store as text so the leading 0 is kept (hidden in the sheet)
       d.name = name;
       d.submitted_at = Utilities.formatDate(new Date(), 'Asia/Riyadh', 'yyyy-MM-dd HH:mm');
       sheet.appendRow(COLUMNS.map(c => clean_(d[c[0]])));

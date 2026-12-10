@@ -14,7 +14,7 @@ const COLUMNS = [
   ['phone', 'الجوال'],
   ['city', 'المدينة'],
   ['lead_score', 'تقييم العميل'],
-  ['property', 'نوع العقار'],
+  ['neighborhood', 'الحي'],
   ['services', 'الخدمات'],
   ['rooms', 'عدد الغرف'],
   ['style', 'الستايل'],
@@ -29,6 +29,7 @@ const COLUMNS = [
   ['ttclid', 'ttclid'],
   ['ScCid', 'ScCid'],
   ['page', 'الصفحة'],
+  ['lead_id', 'lead_id'],
 ];
 const CITIES = ['الرياض', 'جدة', 'مدينة أخرى'];
 

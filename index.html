@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <!-- Security: only the listed sites may run code or receive data. If you add a new tracking tool (e.g. TikTok/Snap pixel), add its domain here or it will be blocked. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://unpkg.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src https://maps.google.com https://www.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://unpkg.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src https://maps.google.com https://www.google.com https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="facebook-domain-verification" content="wz1tmj95q3gbn2h3pv76nfgfbsh8fe">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3135372010144745');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3135372010144745&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تفصيل خزائن وغرف ملابس في الرياض وجدة | خبراء الخزائن – خصم حتى 40%</title>
 <meta name="description" content="تصميم وتصنيع وتركيب خزائن وغرف ملابس مفصّلة في الرياض وجدة منذ 2015. +10,000 خزانة، مصنعنا الخاص، وضمان 15 سنة. خصم نهاية العام حتى 40%.">
@@ -788,6 +801,11 @@ html,body{overflow-x:clip}
 .opts{display:grid;gap:10px;margin-top:20px}
 .opts>*{min-width:0}
 .opts.two{grid-template-columns:1fr 1fr}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts.three .opt{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px;min-height:88px}
+.opts.three .opt .chk{display:none}
+.opts.three .opt[aria-pressed="true"]{border-color:var(--burgundy)}
+.hood-field{margin-top:16px}
 .opt{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-inner);text-align:start;transition:border-color .2s,box-shadow .2s,background .2s;width:100%}
 .opt:hover{border-color:var(--line-gold)}
 .opt[aria-pressed="true"]{border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(74,12,32,.08);background:#fff}
@@ -1201,14 +1219,14 @@ body.lock{overflow:hidden}
         <li><a href="#services">خدماتنا</a></li><li><a href="#how">كيف نعمل</a></li><li><a href="#warranty">الضمان</a></li>
         <li><a href="#gallery">أعمالنا</a></li><li><a href="#reviews">آراء العملاء</a></li><li><a href="#contact">تواصل معنا</a></li></ul></div>
       <div><h4>فروعنا</h4><ul id="ftBranches"></ul></div>
-      <div><h4>تواصل معنا</h4><ul><li><a class="js-wa" href="#">واتساب</a></li><li><a href="https://www.instagram.com/theclosetexperts" target="_blank" rel="noopener">إنستقرام</a></li></ul>
+      <div><h4>تواصل معنا</h4><ul><li><a href="https://www.instagram.com/theclosetexperts" target="_blank" rel="noopener">إنستقرام</a></li></ul>
         <button class="pill" type="button" data-open-quiz="footer">احجز خصم 40% <i class="ph ph-arrow-left" aria-hidden="true"></i></button></div>
     </div>
     <div class="ft-bottom"><span>© 2026 خبراء الخزائن. جميع الحقوق محفوظة.</span><span>الرياض · جدة</span></div>
   </div>
 </footer>
 
-<a class="wa-float js-wa" href="#" aria-label="تواصل معنا عبر واتساب"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><span class="wa-lbl">تحدث معنا على واتساب</span></a>
+<!-- WhatsApp float button removed for now (Dec 2026). Restore from git history when the numbers are ready. -->
 <div class="m-cta" id="mCta" aria-hidden="true">
   <div><b>خصم يصل إلى 40%</b><small>ينتهي العرض خلال <span data-t="d">00</span> يوم</small></div>
   <button class="pill" type="button" data-open-quiz="sticky" tabindex="-1">احجز خصمي <i class="ph ph-arrow-left" aria-hidden="true"></i></button>
@@ -1257,14 +1275,16 @@ body.lock{overflow:hidden}
         </div>
         <div class="q-progress" aria-hidden="true"><i id="qBar"></i></div>
 
-        <fieldset class="q-step active" data-key="property" data-type="single">
-          <legend><h3>وش نوع بيتك؟</h3></legend>
-          <div class="opts two">
-            <button type="button" class="opt" data-value="شقة" aria-pressed="false"><i class="ph ph-building-apartment ic" aria-hidden="true"></i><span class="t"><b>شقة</b></span><span class="chk"></span></button>
-            <button type="button" class="opt" data-value="فيلا" aria-pressed="false"><i class="ph ph-house-line ic" aria-hidden="true"></i><span class="t"><b>فيلا</b></span><span class="chk"></span></button>
-            <button type="button" class="opt" data-value="دوبلكس / دور" aria-pressed="false"><i class="ph ph-house ic" aria-hidden="true"></i><span class="t"><b>دوبلكس / دور</b></span><span class="chk"></span></button>
-            <button type="button" class="opt" data-value="قصر / مشروع كبير" aria-pressed="false"><i class="ph ph-crown-simple ic" aria-hidden="true"></i><span class="t"><b>قصر / مشروع كبير</b></span><span class="chk"></span></button>
+        <fieldset class="q-step active" data-key="location" data-type="location">
+          <legend><h3>وين موقع بيتك؟</h3></legend>
+          <div class="opts three city-opts">
+            <button type="button" class="opt" data-value="الرياض" aria-pressed="false"><i class="ph ph-map-pin ic" aria-hidden="true"></i><span class="t"><b>الرياض</b></span><span class="chk"></span></button>
+            <button type="button" class="opt" data-value="جدة" aria-pressed="false"><i class="ph ph-map-pin ic" aria-hidden="true"></i><span class="t"><b>جدة</b></span><span class="chk"></span></button>
+            <button type="button" class="opt" data-value="مدينة أخرى" aria-pressed="false"><i class="ph ph-globe-hemisphere-east ic" aria-hidden="true"></i><span class="t"><b>مدينة أخرى</b></span><span class="chk"></span></button>
           </div>
+          <label class="field hood-field" id="f-hood" hidden><span>الحي</span><input name="hood" list="hoodList" maxlength="40" autocomplete="off" placeholder="اكتب اسم الحي"><em class="err">اكتب اسم الحي</em></label>
+          <datalist id="hoodList"></datalist>
+          <button type="button" class="pill pill-primary q-next" disabled>التالي</button>
         </fieldset>
 
         <fieldset class="q-step" data-key="services" data-type="multi">
@@ -1315,9 +1335,6 @@ body.lock{overflow:hidden}
           <label class="field" id="f-name"><span>الاسم</span><input name="name" autocomplete="name" required maxlength="60" placeholder="اسمك الكريم"><em class="err">فضلاً اكتب اسمك</em></label>
           <label class="field" id="f-phone"><span>رقم الجوال</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="05XXXXXXXX" maxlength="14" required><em class="err">اكتب رقم جوال سعودي صحيح يبدأ بـ 05</em></label>
           <label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-          <label class="field" id="f-city"><span>المدينة</span>
-            <select name="city" required><option value="">اختر مدينتك</option><option>الرياض</option><option>جدة</option><option>مدينة أخرى</option></select>
-            <em class="err">اختر المدينة</em></label>
           <div class="dt-root" id="dart" data-state="idle">
             <div class="dt-seat">
               <button type="submit" class="dt-btn" id="qSubmit"><span class="dt-label">احجز خصمي</span></button>
@@ -1419,12 +1436,16 @@ const WHATSAPP_JEDDAH = "9665YYYYYYYY";               // Jeddah branch WhatsApp
 const LEAD_ENDPOINT  = "https://script.google.com/macros/s/AKfycbzlnWaiL5bzhN-7mJzqy94eikqCryNDLfYQBM5ubpNM3Qjc62ImNswywpLp3qEKExfCDw/exec";                            // Google Apps Script web-app URL (ends in /exec) — see google-sheets/SETUP.md. ⚠️ Empty = leads are NOT saved anywhere.
 const OFFER_END      = "2026-12-31T23:59:59+03:00";   // MUST be the real end date of the offer (Riyadh time)
 const WARRANTY_YEARS = 15;                            // confirmed by the owner (Dec 2026)
+const META_PIXEL_ID  = "3135372010144745";                // Meta Pixel (also hard-coded in the <head> snippet)
 const PHONE_NUMBER   = "";                            // e.g. "920000000" — leave empty to hide the call row
 
 (function(){
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
   const PAGE_T0=Date.now();
+  /* ---- 50% scroll depth (fires once) ---- */
+  (function(){let sent=false;const chk=()=>{if(sent)return;const d=document.documentElement,h=d.scrollHeight-innerHeight;
+    if(h>0&&(scrollY/h)>=.5){sent=true;removeEventListener("scroll",chk);track("scroll_50");}};addEventListener("scroll",chk,{passive:true});})();
   /* ---- Lead delivery: normal request first, then a fire-and-forget retry ---- */
   function sendLead(lead){
     const body=JSON.stringify(lead), opt={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body};
@@ -1432,11 +1453,19 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
       .catch(()=>{fetch(LEAD_ENDPOINT,Object.assign({},opt,{mode:"no-cors",keepalive:true})).catch(()=>{});});
   }
   /* ---- Analytics ---- */
-  function track(name,data){
+  function track(name,data,priv){   // priv = personal data for Meta advanced matching only, never sent to dataLayer
     try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:name},data||{}));}catch(e){}
-    try{if(window.fbq){name==="lead_submit"?fbq("track","Lead"):fbq("trackCustom",name);}}catch(e){}
-    try{if(window.snaptr&&name==="lead_submit")snaptr("track","SIGN_UP");}catch(e){}
-    try{if(window.ttq&&name==="lead_submit")ttq.track("SubmitForm");}catch(e){}
+    try{if(window.fbq){
+      if(name==="lead_submit"){
+        // Advanced matching: Meta hashes these in the browser before sending
+        const CT={"الرياض":"riyadh","جدة":"jeddah"};
+        fbq("init",META_PIXEL_ID,{ph:"966"+String((priv||{}).phone||"").replace(/^0/,""),ct:CT[data.city]||"",country:"sa"});
+        fbq("track","Lead",{content_name:"EOY quiz",content_category:data.city||""},{eventID:data.lead_id});
+      }
+      else if(name==="quiz_start") fbq("trackCustom","QuizStart");
+      else if(name==="quiz_contact_step") fbq("trackCustom","QuizContactStep");
+      else if(name==="scroll_50") fbq("trackCustom","ScrollDepth50");
+    }}catch(e){}
   }
   const qs=new URLSearchParams(location.search), utm={};
   ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","ttclid","ScCid"].forEach(k=>{if(qs.get(k))utm[k]=qs.get(k).slice(0,150);});
@@ -1499,8 +1528,8 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
 
   /* ---- Quiz logic ---- */
   const form=$("#quizForm"), steps=$$(".q-step",form).filter(s=>s.id!=="qResult"), body=$(".qm-body");
-  const answers={}; let idx=0, started=false, hist=[], sending=false;
-  const labels={property:"نوع البيت",services:"الخدمة",rooms:"عدد الغرف",style:"نوع الأبواب",timing:"موعد البدء"};
+  const answers={}; let idx=0, started=false, hist=[], sending=false, reachedContact=false;
+  const labels={city:"المدينة",neighborhood:"الحي",services:"الخدمة",rooms:"عدد الغرف",style:"نوع الأبواب",timing:"موعد البدء"};
   const CLOSETS=["غرفة ملابس","خزائن جدارية","غرفة نوم كاملة"];
   const needsStyle=()=>!answers.services||answers.services.some(v=>CLOSETS.includes(v));   // door style only matters for closets
   const applies=st=>st.dataset.key!=="style"||needsStyle();
@@ -1510,14 +1539,36 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
     $("#qBar").style.width=Math.round(pos/flow.length*100)+"%";
     $("#qCount").textContent=pos<total?`السؤال ${pos+1} من ${total}`:"الخطوة الأخيرة";
     $("#qBack").hidden=pos<=0; body.scrollTop=0; keepInView();
+    if(steps[i].dataset.key==="contact"&&!reachedContact){reachedContact=true;track("quiz_contact_step");}
   }
   function next(i){
     if(!needsStyle()){delete answers.style; $$('[data-key="style"] .opt',form).forEach(b=>b.setAttribute("aria-pressed","false"));}
     let j=i+1; while(j<steps.length&&!applies(steps[j]))j++;
     hist.push(i); show(j);
   }
+  /* ---- Step 1: city + neighbourhood ---- */
+  const HOODS={"الرياض":["الملقا", "النرجس", "الياسمين", "حطين", "الصحافة", "العارض", "القيروان", "الربيع", "الندى", "الوادي", "الغدير", "النخيل", "الورود", "المعذر", "العليا", "السليمانية", "الملز", "الروضة", "الريان", "الحمراء", "قرطبة", "اليرموك", "المونسية", "الرمال", "النسيم", "الخليج", "غرناطة", "إشبيلية", "الفلاح", "المروج", "المرسلات", "التعاون", "الازدهار", "الواحة", "الرحمانية", "المحمدية", "الرائد", "عرقة", "ظهرة لبن", "السويدي", "العزيزية", "الشفا", "بدر", "طويق", "النظيم", "الجنادرية", "الملك فهد", "الملك عبدالله", "الملك سلمان", "المغرزات", "الفيحاء", "النفل", "المصيف", "العقيق", "الخزامى", "السفارات", "لبن", "نمار"],"جدة":["الشاطئ", "الزهراء", "الحمراء", "الروضة", "الخالدية", "السلامة", "النعيم", "المحمدية", "أبحر الشمالية", "أبحر الجنوبية", "البساتين", "النهضة", "الرحاب", "الصفا", "المروة", "الفيصلية", "العزيزية", "الأندلس", "البوادي", "الربوة", "الحمدانية", "السامر", "الفيحاء", "الأجواد", "النزهة", "الرويس", "مشرفة", "الشراع", "ذهبان", "الياقوت", "اللؤلؤ", "الفنار", "طيبة", "البغدادية", "الريان", "الصواري", "الأمير فواز", "السنابل", "المرجان", "النسيم", "الورود", "الأمواج"]};
+  (function(){
+    const st=$('[data-key="location"]',form); if(!st) return;
+    const hf=$("#f-hood",st), hin=form.hood, dl=$("#hoodList"), nb=$(".q-next",st), i=steps.indexOf(st);
+    const ready=()=>{nb.disabled=!(answers.city&&(answers.city==="مدينة أخرى"||hin.value.trim().length>=2));};
+    $$(".opt",st).forEach(btn=>btn.addEventListener("click",()=>{
+      if(!started){started=true;track("quiz_start");}
+      $$(".opt",st).forEach(b=>b.setAttribute("aria-pressed","false")); btn.setAttribute("aria-pressed","true");
+      answers.city=btn.dataset.value; dl.innerHTML="";
+      (HOODS[answers.city]||[]).forEach(h=>{const o=document.createElement("option");o.value="حي "+h;dl.appendChild(o);});
+      hf.hidden=false; $("span",hf).textContent=answers.city==="مدينة أخرى"?"المدينة والحي":"الحي";
+      hin.placeholder=answers.city==="مدينة أخرى"?"مثال: الدمام، حي الشاطئ":"مثال: حي الملقا"; ready();
+      setTimeout(()=>hin.focus({preventScroll:true}),60);
+    }));
+    hin.addEventListener("input",()=>{hf.classList.remove("invalid");ready();});
+    hin.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(!nb.disabled)nb.click();}});
+    nb.addEventListener("click",()=>{answers.neighborhood=hin.value.trim().slice(0,40);
+      track("quiz_step",{step:"location",value:answers.city}); next(i);});
+  })();
   steps.forEach((step,i)=>{
     const type=step.dataset.type,key=step.dataset.key;
+    if(type==="location") return;
     $$(".opt",step).forEach(btn=>btn.addEventListener("click",()=>{
       if(!started){started=true;track("quiz_start");}
       if(type==="single"){
@@ -1545,15 +1596,14 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
     if(v.length===9&&v.startsWith("5"))v="0"+v; return v;
   }
   function validate(){
-    let ok=true; const name=form.name.value.trim(),phone=normPhone(form.phone.value),city=form.city.value;
+    let ok=true; const name=form.name.value.trim(),phone=normPhone(form.phone.value),city=answers.city||"";
     const set=(id,bad)=>{$(id).classList.toggle("invalid",bad);if(bad)ok=false;};
-    set("#f-name",name.length<2); set("#f-phone",!/^05\d{8}$/.test(phone)); set("#f-city",!city);
+    set("#f-name",name.length<2); set("#f-phone",!/^05\d{8}$/.test(phone)); if(!city){ok=false; show(0);}
     return ok?{name,phone,city}:null;
   }
-  ["name","phone","city"].forEach(n=>form[n].addEventListener("input",()=>$("#f-"+n).classList.remove("invalid")));
+  ["name","phone"].forEach(n=>form[n].addEventListener("input",()=>$("#f-"+n).classList.remove("invalid")));
   function leadScore(c){
     let sc=answers._score||1; if(c.city==="مدينة أخرى")sc-=2;
-    if(answers.property==="فيلا"||answers.property==="قصر / مشروع كبير")sc+=1;
     if(answers.rooms==="4–5 غرف"||answers.rooms==="6 غرف أو أكثر")sc+=1;
     return sc>=4?"ساخن":sc>=2?"دافئ":"بارد";
   }
@@ -1562,10 +1612,11 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
     e.preventDefault(); if(sending)return; const c=validate();
     if(!c){const bad=$(".field.invalid input,.field.invalid select",form);bad&&bad.focus();return;}
     sending=true;
-    const lead={submitted_at:new Date().toISOString(),name:c.name,phone:c.phone,city:c.city,property:answers.property||"",services:(answers.services||[]).join("، "),rooms:answers.rooms||"",style:answers.style||"",timing:answers.timing||"",lead_score:leadScore(c),page:location.href,...utm};
+    const lead={submitted_at:new Date().toISOString(),name:c.name,phone:c.phone,city:c.city,neighborhood:answers.neighborhood||"",services:(answers.services||[]).join("، "),rooms:answers.rooms||"",style:answers.style||"",timing:answers.timing||"",lead_score:leadScore(c),page:location.href,...utm};
+    lead.lead_id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
     lead.website=form.website?form.website.value:""; lead.elapsed_s=Math.round((Date.now()-PAGE_T0)/1000);
     if(LEAD_ENDPOINT&&!lead.website) sendLead(lead);
-    track("lead_submit",{lead_score:lead.lead_score,city:lead.city});
+    track("lead_submit",{lead_score:lead.lead_score,city:lead.city,lead_id:lead.lead_id},{phone:c.phone});
     const sum=$("#rSummary"); sum.innerHTML="";
     Object.entries(labels).forEach(([k,l])=>{const v=Array.isArray(answers[k])?answers[k].join("، "):answers[k]; if(!v)return;
       const d=document.createElement("div"); d.innerHTML="<dt></dt><dd></dd>"; d.children[0].textContent=l; d.children[1].textContent=v; sum.appendChild(d);});

@@ -3,7 +3,7 @@
 Single static page: `index.html` + `assets/`. No build step. Upload both to any host (GoDaddy cPanel File Manager → `public_html/offer/`, or a subdomain).
 
 ## Before going live (edit the top of the `<script>` in index.html)
-- `WHATSAPP_RIYADH` and `WHATSAPP_JEDDAH` — the two branch WhatsApp numbers, e.g. `9665XXXXXXXX`. Every WhatsApp button asks the visitor to pick Riyadh or Jeddah first; the quiz result button routes by the city they chose (other cities go to Riyadh).
+- `WHATSAPP_RIYADH` and `WHATSAPP_JEDDAH` — the two branch WhatsApp numbers, e.g. `9665XXXXXXXX`. WhatsApp buttons are currently removed from the page (Dec 2026); the picker code is still there for when the numbers are ready.
 - `LEAD_ENDPOINT` — the Google Apps Script web-app URL that saves every quiz lead to a Google Sheet. Setup: `google-sheets/SETUP.md`. Empty = leads are NOT saved anywhere.
 
 ## Placeholders to replace
@@ -41,3 +41,10 @@ Icons: Phosphor Icons (Regular weight, plus Fill for WhatsApp), loaded from unpk
 
 ## Preview vs launch
 The page currently has `<meta name="robots" content="noindex, nofollow">` so the test link does not show up on Google. **At launch change it back to `index, follow, max-image-preview:large, max-snippet:-1`.**
+
+## Meta Pixel
+Pixel `3135372010144745` (head snippet + `META_PIXEL_ID`). Events: `PageView`, `ScrollDepth50` (custom), `QuizStart` (custom), `QuizContactStep` (custom), `Lead` (standard, with `eventID` = the sheet's `lead_id` for future Conversions API de-duplication, plus hashed phone/city advanced matching).
+Domain verification tag `facebook-domain-verification` is in the head — do not remove it.
+
+## Live
+https://closetexperts.store — Cloudflare Pages project `closet-experts-offer`, deploys automatically from `main`.

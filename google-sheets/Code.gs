@@ -14,6 +14,9 @@ const MAX_PER_MINUTE = 30;          // flood guard: extra submissions in the sam
 const META_PIXEL_ID = '3135372010144745';
 const GRAPH_VERSION = 'v24.0';
 
+// Telegram alert on every new lead. Also stored in Script properties (not here):
+// TELEGRAM_BOT_TOKEN (from @BotFather) and TELEGRAM_CHAT_ID (run findTelegramChatId once to get it).
+
 const COLUMNS = [
   ['submitted_at', 'التاريخ'],
   ['name', 'الاسم'],
@@ -23,6 +26,7 @@ const COLUMNS = [
   ['neighborhood', 'الحي'],
   ['services', 'الخدمات'],
   ['rooms', 'عدد الغرف'],
+  ['plans', 'المخطط / المقاسات'],
   ['style', 'الستايل'],
   ['timing', 'موعد التنفيذ'],
   ['utm_source', 'utm_source'],
@@ -77,6 +81,8 @@ function doPost(e) {
     }
     cache.put('p' + phone, '1', 600);
 
+    sendTelegram_(d, phone, name);
+
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail(NOTIFY_EMAIL, 'عميل جديد: ' + name + ' — ' + d.city,
         COLUMNS.map(c => c[1] + ': ' + (d[c[0]] || '')).join('\n'));
@@ -85,6 +91,63 @@ function doPost(e) {
   } catch (err) {
     return reply_(false, 'error');
   }
+}
+
+// Posts the new lead to the Telegram group. Never blocks or breaks saving the lead.
+function sendTelegram_(d, phone, name) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const token = props.getProperty('TELEGRAM_BOT_TOKEN');
+    const chat = props.getProperty('TELEGRAM_CHAT_ID');
+    if (!token || !chat) return;
+    const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const intl = '966' + phone.slice(1);
+    const hot = { 'ساخن': '🔥', 'دافئ': '🟠', 'بارد': '🔵' }[d.lead_score] || '';
+    const lines = [
+      '🆕 <b>عميل جديد</b> ' + hot + ' ' + esc(d.lead_score),
+      '',
+      '👤 <b>الاسم:</b> ' + esc(name),
+      '📞 <b>الجوال:</b> <a href="tel:+' + intl + '">' + phone + '</a>',
+      '📍 <b>الموقع:</b> ' + esc(d.city) + (d.neighborhood ? ' — ' + esc(d.neighborhood) : ''),
+      '🛠 <b>الخدمة:</b> ' + esc(d.services)
+    ];
+    if (d.rooms) lines.push('🚪 <b>عدد الغرف:</b> ' + esc(d.rooms));
+    if (d.plans) lines.push('📐 <b>المخطط:</b> ' + esc(d.plans));
+    if (d.timing) lines.push('⏱ <b>موعد البدء:</b> ' + esc(d.timing));
+    if (d.utm_source || d.utm_campaign) lines.push('📣 <b>المصدر:</b> ' + esc([d.utm_source, d.utm_campaign].filter(String).join(' / ')));
+    lines.push('', '🕒 ' + esc(d.submitted_at));
+    UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({
+        chat_id: chat, parse_mode: 'HTML', disable_web_page_preview: true, text: lines.join('\n'),
+        reply_markup: { inline_keyboard: [[{ text: '💬 واتساب العميل', url: 'https://wa.me/' + intl }]] }
+      })
+    });
+  } catch (err) {}
+}
+
+// Run this once from the editor after adding the bot to the group and sending any message there.
+// It writes the group's chat id into Script properties for you.
+function findTelegramChatId() {
+  const token = PropertiesService.getScriptProperties().getProperty('TELEGRAM_BOT_TOKEN');
+  if (!token) throw new Error('Add TELEGRAM_BOT_TOKEN in Project Settings → Script properties first.');
+  const res = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates').getContentText());
+  const chats = {};
+  (res.result || []).forEach(u => {
+    const m = u.message || u.my_chat_member || u.channel_post;
+    if (m && m.chat && (m.chat.type === 'group' || m.chat.type === 'supergroup')) chats[m.chat.id] = m.chat.title;
+  });
+  const ids = Object.keys(chats);
+  if (!ids.length) throw new Error('No group found. Add the bot to the group, send a message in the group, then run again.');
+  PropertiesService.getScriptProperties().setProperty('TELEGRAM_CHAT_ID', ids[ids.length - 1]);
+  Logger.log('Saved TELEGRAM_CHAT_ID = ' + ids[ids.length - 1] + ' (' + chats[ids[ids.length - 1]] + ')');
+}
+
+// Sends a sample message to check the Telegram setup.
+function testTelegram() {
+  sendTelegram_({ city: 'الرياض', neighborhood: 'حي الملقا', services: 'غرفة ملابس', rooms: 'غرفة واحدة',
+    plans: 'أحتاج خدمة رفع مقاس', timing: 'جاهز أبدأ التصميم الآن', lead_score: 'ساخن',
+    submitted_at: Utilities.formatDate(new Date(), 'Asia/Riyadh', 'yyyy-MM-dd HH:mm') }, '0500000000', 'رسالة تجربة');
 }
 
 function doGet() {

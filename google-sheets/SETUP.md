@@ -40,3 +40,11 @@ The script also sends every lead to Meta from Google's servers, so leads are cou
 4. Optional test: in Events Manager → **Test events** copy the test code (e.g. `TEST12345`), add it as script property `META_TEST_EVENT_CODE`, submit the form, check the event appears as "Server", then delete that property.
 
 The **CAPI** column in the sheet shows `ok` when Meta accepted the lead, `off` if no token is set, or the error message.
+
+## Telegram alert for every new lead (free)
+1. In Telegram, open **@BotFather** → `/newbot` → give it a name (e.g. "Closet Experts Leads") and a username ending in `bot`. Copy the token it gives you.
+2. Create a Telegram group, add the owner and the sales team, then add the bot to the group. Send any message in the group (e.g. "test").
+3. Apps Script → Project Settings → Script properties → add `TELEGRAM_BOT_TOKEN` = the token.
+4. In the editor, choose **findTelegramChatId** in the function menu → Run. It saves `TELEGRAM_CHAT_ID` for you.
+5. Choose **testTelegram** → Run. A sample lead should appear in the group.
+6. Deploy → Manage deployments → pencil → New version → Deploy.

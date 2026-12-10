@@ -1309,6 +1309,15 @@ body.lock{overflow:hidden}
           </div>
         </fieldset>
 
+        <fieldset class="q-step" data-key="plans" data-type="single">
+          <legend><h3>هل لديك مخطط أو مساحات تقريبية؟</h3></legend>
+          <div class="opts">
+            <button type="button" class="opt" data-value="لدي مخطط هندسي" aria-pressed="false"><i class="ph ph-blueprint ic" aria-hidden="true"></i><span class="t"><b>نعم، لدي مخطط</b><small>مخطط هندسي أو رسم للمكان</small></span><span class="chk"></span></button>
+            <button type="button" class="opt" data-value="لدي مساحات تقريبية" aria-pressed="false"><i class="ph ph-ruler ic" aria-hidden="true"></i><span class="t"><b>لدي مساحات تقريبية</b><small>أعرف الطول والعرض تقريباً</small></span><span class="chk"></span></button>
+            <button type="button" class="opt" data-value="أحتاج خدمة رفع مقاس" aria-pressed="false"><i class="ph ph-user-gear ic" aria-hidden="true"></i><span class="t"><b>أحتاج خدمة رفع مقاس</b><small>يزورك فريقنا ويأخذ المقاسات</small></span><span class="chk"></span></button>
+          </div>
+        </fieldset>
+
         <fieldset class="q-step" data-key="timing" data-type="single">
           <legend><h3>متى تبي تبدأ؟</h3></legend>
           <div class="opts">
@@ -1518,10 +1527,10 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
   /* ---- Quiz logic ---- */
   const form=$("#quizForm"), steps=$$(".q-step",form).filter(s=>s.id!=="qResult"), body=$(".qm-body");
   const answers={}; let idx=0, started=false, hist=[], sending=false, reachedContact=false;
-  const labels={city:"المدينة",neighborhood:"الحي",services:"الخدمة",rooms:"عدد الغرف",timing:"موعد البدء"};
+  const labels={city:"المدينة",neighborhood:"الحي",services:"الخدمة",rooms:"عدد الغرف",plans:"المخطط / المقاسات",timing:"موعد البدء"};
   const CLOSETS=["غرفة ملابس","خزائن جدارية","غرفة نوم كاملة"];
-  const needsStyle=()=>!answers.services||answers.services.some(v=>CLOSETS.includes(v));   // door style only matters for closets
-  const applies=st=>st.dataset.key!=="style"||needsStyle();
+  const needsRooms=()=>!answers.services||answers.services.some(v=>CLOSETS.includes(v));   // room count only matters for closets/bedrooms, not kitchen-only
+  const applies=st=>st.dataset.key!=="rooms"||needsRooms();
   function show(i){
     steps.forEach((st,k)=>st.classList.toggle("active",k===i)); $("#qResult").classList.remove("active"); idx=i;
     const flow=steps.filter(applies), pos=flow.indexOf(steps[i]), total=flow.length-1;
@@ -1531,7 +1540,7 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
     if(steps[i].dataset.key==="contact"&&!reachedContact){reachedContact=true;track("quiz_contact_step");}
   }
   function next(i){
-    if(!needsStyle()){delete answers.style; $$('[data-key="style"] .opt',form).forEach(b=>b.setAttribute("aria-pressed","false"));}
+    if(!needsRooms()){delete answers.rooms; $$('[data-key="rooms"] .opt',form).forEach(b=>b.setAttribute("aria-pressed","false"));}
     let j=i+1; while(j<steps.length&&!applies(steps[j]))j++;
     hist.push(i); show(j);
   }
@@ -1601,7 +1610,7 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
     e.preventDefault(); if(sending)return; const c=validate();
     if(!c){const bad=$(".field.invalid input,.field.invalid select",form);bad&&bad.focus();return;}
     sending=true;
-    const lead={submitted_at:new Date().toISOString(),name:c.name,phone:c.phone,city:c.city,neighborhood:answers.neighborhood||"",services:(answers.services||[]).join("، "),rooms:answers.rooms||"",style:answers.style||"",timing:answers.timing||"",lead_score:leadScore(c),page:location.href,...utm};
+    const lead={submitted_at:new Date().toISOString(),name:c.name,phone:c.phone,city:c.city,neighborhood:answers.neighborhood||"",services:(answers.services||[]).join("، "),rooms:answers.rooms||"",plans:answers.plans||"",style:answers.style||"",timing:answers.timing||"",lead_score:leadScore(c),page:location.href,...utm};
     lead.lead_id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
     /* for Meta Conversions API (sent server-side by the Apps Script) */
     const ck=n=>{const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):"";};

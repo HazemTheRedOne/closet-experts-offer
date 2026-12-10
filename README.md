@@ -28,7 +28,7 @@ Icons: Phosphor Icons (Regular weight, plus Fill for WhatsApp), loaded from unpk
 - **Live address:** every `__SITE_URL__` in `index.html`, `robots.txt`, `sitemap.xml` and `llms.txt` must be replaced with the live address, ending in `/` (for example `https://offer.example.com/`). Example, run inside this folder:
   `grep -rl "__SITE_URL__" . | xargs sed -i '' 's|__SITE_URL__|https://offer.example.com/|g'`
 - **FAQ:** the FAQ answers appear twice, in the visible FAQ and in the structured data (`application/ld+json` in the head). Change both together.
-- **Warranty years:** if `WARRANTY_YEARS` changes, also update "10 سنوات" in the meta description, structured data and `llms.txt`.
+- **Warranty years:** if `WARRANTY_YEARS` changes, also update "15 سنة" in the meta description, structured data and `llms.txt`.
 - **Do not upload `index-v1.html`** (old draft). It is marked noindex and blocked in robots.txt in case it slips through.
 - After launch: add the site to Google Search Console, submit `sitemap.xml`, and test the link at https://search.google.com/test/rich-results and by pasting it into WhatsApp to check the preview.
 - Files that must sit next to `index.html`: `robots.txt`, `sitemap.xml`, `llms.txt`, `site.webmanifest`, `favicon.ico`, `apple-touch-icon.png`, `assets/`.

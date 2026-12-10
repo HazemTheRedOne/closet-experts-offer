@@ -1299,16 +1299,6 @@ body.lock{overflow:hidden}
           <button type="button" class="pill pill-primary q-next" disabled>التالي</button>
         </fieldset>
 
-        <fieldset class="q-step" data-key="rooms" data-type="single">
-          <legend><h3>كم غرفة تبي نجهّز لها خزائن؟</h3></legend>
-          <div class="opts two">
-            <button type="button" class="opt" data-value="غرفة واحدة" aria-pressed="false"><span class="t"><b>غرفة واحدة</b></span><span class="chk"></span></button>
-            <button type="button" class="opt" data-value="2–3 غرف" aria-pressed="false"><span class="t"><b>2 – 3 غرف</b></span><span class="chk"></span></button>
-            <button type="button" class="opt" data-value="4–5 غرف" aria-pressed="false"><span class="t"><b>4 – 5 غرف</b></span><span class="chk"></span></button>
-            <button type="button" class="opt" data-value="6 غرف أو أكثر" aria-pressed="false"><span class="t"><b>6 غرف أو أكثر</b></span><span class="chk"></span></button>
-          </div>
-        </fieldset>
-
         <fieldset class="q-step" data-key="plans" data-type="single">
           <legend><h3>هل لديك مخطط أو مساحات تقريبية؟</h3></legend>
           <div class="opts">
@@ -1527,10 +1517,9 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
   /* ---- Quiz logic ---- */
   const form=$("#quizForm"), steps=$$(".q-step",form).filter(s=>s.id!=="qResult"), body=$(".qm-body");
   const answers={}; let idx=0, started=false, hist=[], sending=false, reachedContact=false;
-  const labels={city:"المدينة",neighborhood:"الحي",services:"الخدمة",rooms:"عدد الغرف",plans:"المخطط / المقاسات",timing:"موعد البدء"};
+  const labels={city:"المدينة",neighborhood:"الحي",services:"الخدمة",plans:"المخطط / المقاسات",timing:"موعد البدء"};
   const CLOSETS=["غرفة ملابس","خزائن جدارية","غرفة نوم كاملة"];
-  const needsRooms=()=>!answers.services||answers.services.some(v=>CLOSETS.includes(v));   // room count only matters for closets/bedrooms, not kitchen-only
-  const applies=st=>st.dataset.key!=="rooms"||needsRooms();
+  const applies=()=>true;
   function show(i){
     steps.forEach((st,k)=>st.classList.toggle("active",k===i)); $("#qResult").classList.remove("active"); idx=i;
     const flow=steps.filter(applies), pos=flow.indexOf(steps[i]), total=flow.length-1;
@@ -1540,7 +1529,7 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
     if(steps[i].dataset.key==="contact"&&!reachedContact){reachedContact=true;track("quiz_contact_step");}
   }
   function next(i){
-    if(!needsRooms()){delete answers.rooms; $$('[data-key="rooms"] .opt',form).forEach(b=>b.setAttribute("aria-pressed","false"));}
+    
     let j=i+1; while(j<steps.length&&!applies(steps[j]))j++;
     hist.push(i); show(j);
   }
@@ -1602,7 +1591,7 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
   ["name","phone"].forEach(n=>form[n].addEventListener("input",()=>$("#f-"+n).classList.remove("invalid")));
   function leadScore(c){
     let sc=answers._score||1; if(c.city==="مدينة أخرى")sc-=2;
-    if(answers.rooms==="4–5 غرف"||answers.rooms==="6 غرف أو أكثر")sc+=1;
+    if(answers.plans==="لدي مخطط هندسي"||answers.plans==="لدي مساحات تقريبية")sc+=1;   // ready with a plan/measurements = more serious
     return sc>=4?"ساخن":sc>=2?"دافئ":"بارد";
   }
   const dart=window.createDart?window.createDart($("#dart")):null;

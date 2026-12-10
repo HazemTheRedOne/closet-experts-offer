@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: __SITE_URL__sitemap.xml
+Sitemap: https://closetexperts.store/sitemap.xml

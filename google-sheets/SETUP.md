@@ -27,3 +27,16 @@ The URL stays the same. (Creating a *new deployment* instead gives a new URL tha
 - The same phone number within 10 minutes is saved once (stops double submits).
 - More than 30 submissions in one minute are ignored (flood guard).
 - Cell values can never start with `=`, `+`, `-` or `@`, so nobody can inject formulas into the sheet.
+
+## Meta Conversions API (free, optional but recommended)
+The script also sends every lead to Meta from Google's servers, so leads are counted even when the browser pixel is blocked (iPhone privacy, ad blockers). It uses the same `lead_id` as the pixel, so Meta counts each lead once.
+
+1. Meta Events Manager → your pixel → Settings → **Set up direct integration** → **Generate access token**. Copy it.
+2. Apps Script → **Project Settings** (gear icon) → **Script properties** → **Add script property**:
+   - Property: `META_CAPI_TOKEN`
+   - Value: the token
+   Never paste the token into `index.html`, GitHub or a chat.
+3. Run **setup** once more (it asks for the new "connect to an external service" permission), then **Deploy → Manage deployments → pencil → New version → Deploy**.
+4. Optional test: in Events Manager → **Test events** copy the test code (e.g. `TEST12345`), add it as script property `META_TEST_EVENT_CODE`, submit the form, check the event appears as "Server", then delete that property.
+
+The **CAPI** column in the sheet shows `ok` when Meta accepted the lead, `off` if no token is set, or the error message.

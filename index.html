@@ -1309,17 +1309,6 @@ body.lock{overflow:hidden}
           </div>
         </fieldset>
 
-        <fieldset class="q-step" data-key="style" data-type="single">
-          <legend><h3>وش نوع الأبواب اللي تفضّلها؟</h3></legend>
-          <p class="hint">اختر الأقرب لذوقك، والتفاصيل نحددها مع المصمم.</p>
-          <div class="opts styles">
-            <button type="button" class="opt img" data-value="أبواب مفصلية خشب" aria-pressed="false"><img src="assets/img/gallery/s/wardrobe-85.jpg" alt="" loading="lazy"><span class="t"><b>مفصلية خشب</b><small>كلاسيكية وعملية</small></span><span class="chk"></span></button>
-            <button type="button" class="opt img" data-value="أبواب مفصلية زجاج" aria-pressed="false"><img src="assets/img/gallery/s/wardrobe-20.jpg" alt="" loading="lazy"><span class="t"><b>مفصلية زجاج</b><small>تعرض ترتيبك بأناقة</small></span><span class="chk"></span></button>
-            <button type="button" class="opt img" data-value="أبواب سحّاب زجاج" aria-pressed="false"><img src="assets/img/gallery/s/wardrobe-22.jpg" alt="" loading="lazy"><span class="t"><b>سحّاب زجاج</b><small>عصرية وتوفّر المساحة</small></span><span class="chk"></span></button>
-            <button type="button" class="opt img" data-value="أبواب سحّاب خشب" aria-pressed="false"><img src="assets/img/thumbs/door-sliding-wood.jpg" alt="" loading="lazy"><span class="t"><b>سحّاب خشب</b><small>انسيابية وهادئة</small></span><span class="chk"></span></button>
-          </div>
-        </fieldset>
-
         <fieldset class="q-step" data-key="timing" data-type="single">
           <legend><h3>متى تبي تبدأ؟</h3></legend>
           <div class="opts">
@@ -1468,7 +1457,7 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
     }}catch(e){}
   }
   const qs=new URLSearchParams(location.search), utm={};
-  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","ttclid","ScCid"].forEach(k=>{if(qs.get(k))utm[k]=qs.get(k).slice(0,150);});
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","ttclid","ScCid"].forEach(k=>{if(qs.get(k))utm[k]=qs.get(k).slice(0,k==="fbclid"?500:150);});
 
   /* ---- WhatsApp ---- */
   const WA={"الرياض":WHATSAPP_RIYADH,"جدة":WHATSAPP_JEDDAH};
@@ -1529,7 +1518,7 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
   /* ---- Quiz logic ---- */
   const form=$("#quizForm"), steps=$$(".q-step",form).filter(s=>s.id!=="qResult"), body=$(".qm-body");
   const answers={}; let idx=0, started=false, hist=[], sending=false, reachedContact=false;
-  const labels={city:"المدينة",neighborhood:"الحي",services:"الخدمة",rooms:"عدد الغرف",style:"نوع الأبواب",timing:"موعد البدء"};
+  const labels={city:"المدينة",neighborhood:"الحي",services:"الخدمة",rooms:"عدد الغرف",timing:"موعد البدء"};
   const CLOSETS=["غرفة ملابس","خزائن جدارية","غرفة نوم كاملة"];
   const needsStyle=()=>!answers.services||answers.services.some(v=>CLOSETS.includes(v));   // door style only matters for closets
   const applies=st=>st.dataset.key!=="style"||needsStyle();
@@ -1614,6 +1603,9 @@ const PHONE_NUMBER   = "";                            // e.g. "920000000" — le
     sending=true;
     const lead={submitted_at:new Date().toISOString(),name:c.name,phone:c.phone,city:c.city,neighborhood:answers.neighborhood||"",services:(answers.services||[]).join("، "),rooms:answers.rooms||"",style:answers.style||"",timing:answers.timing||"",lead_score:leadScore(c),page:location.href,...utm};
     lead.lead_id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+    /* for Meta Conversions API (sent server-side by the Apps Script) */
+    const ck=n=>{const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):"";};
+    lead.fbp=ck("_fbp"); lead.fbc=ck("_fbc")||(utm.fbclid?"fb.1."+PAGE_T0+"."+utm.fbclid:""); lead.ua=navigator.userAgent.slice(0,400);
     lead.website=form.website?form.website.value:""; lead.elapsed_s=Math.round((Date.now()-PAGE_T0)/1000);
     if(LEAD_ENDPOINT&&!lead.website) sendLead(lead);
     track("lead_submit",{lead_score:lead.lead_score,city:lead.city,lead_id:lead.lead_id},{phone:c.phone});
